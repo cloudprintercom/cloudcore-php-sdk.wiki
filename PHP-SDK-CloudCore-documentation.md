@@ -7,6 +7,7 @@
  - [General](#general)
    * [Authentication](#authentication)
    * [Error Handling](#error-handling)
+   * [Debugging](#debugging)
  - [Examples](#examples)
    * [Order](#order)
         - [List all orders](#list-all-orders)
@@ -145,6 +146,22 @@ try {
 } catch (ValidationException $e) {
     print_r($e->getValidationMessages());
 }
+```
+
+### Debugging
+The model method **toArray()** returns the request API data. This information contains all data that will be used for API calls. Look at the example below.
+```
+use CloudPrinter\CloudCore\Client\CloudCoreClient;
+use CloudPrinter\CloudCore\Model\Order;
+
+$apiKey = '***';
+$client = new CloudCoreClient($apiKey);
+
+$order = new Order();
+.............
+var_dump($order->toArray());
+
+$client->order->create($order);
 ```
 
 <a name="examples"/>
