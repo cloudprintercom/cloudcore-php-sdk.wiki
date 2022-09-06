@@ -87,7 +87,7 @@ $orderReference = '123';
 $client = new CloudCoreClient($apiKey);  
 $response = $client->order->getInfo($orderReference);  
 
-if ($response->getStatusCode == 200) {
+if ($response->getStatusCode() == 200) {
 	print_r($response->getData());
 }
 ```
